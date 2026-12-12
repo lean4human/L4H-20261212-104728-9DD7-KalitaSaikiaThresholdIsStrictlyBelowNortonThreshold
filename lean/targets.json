@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-104728-9DD7-KalitaSaikiaThresholdIsStrictlyBelowNortonThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the Norton and Kalita–Saikia first-crossing lengths by\n\n$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{P_r}{P_r-1}>2\\right\\},\n$$\n\n$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\n  \\left(\\frac{P_r}{P_r-1}+\\frac{1}{P_r^2}\\right)>2\\right\\}.\n$$\n\nDoes $KS(n)<a(n)$ hold for every positive integer $n$?",
+          "title": "Beri–Zelinsky Question Five on Strict Separation of the Norton and Kalita–Saikia Thresholds",
+          "value": "This asks whether adding the reciprocal square of each prime to its factor always reduces the number of consecutive primes needed for the product to exceed two."
+        },
+        "zh": {
+          "statement": "定义 Norton 与 Kalita–Saikia 乘积首次超过二的长度如下。\n\n$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{P_r}{P_r-1}>2\\right\\},\n$$\n\n$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\n  \\left(\\frac{P_r}{P_r-1}+\\frac{1}{P_r^2}\\right)>2\\right\\}.\n$$\n\n对每个正整数 $n$，是否都有 $KS(n)<a(n)$？",
+          "title": "Beri–Zelinsky 问题五中的 Norton 与 Kalita–Saikia 阈值长度严格分离",
+          "value": "本题考察在每个因子中加上对应素数平方的倒数，是否总能减少乘积首次超过二所需的连续素数个数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Satvik Beri",
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Two, Question Five. See Equations Eleven and Twelve and the proof of Theorem Three for the product factors.",
+        "path": "README.md",
+        "prior_credit": "K. Norton introduced the unperturbed threshold. Satvik Beri and Joshua Zelinsky posed the strict comparison. The cited Trureturing theorem proves the comparison under the per-prime interpretation.",
+        "revision": "d135f4d7721da268e982aaca71ba7e153be3cc9c",
+        "sha256": "b8625ac84454b36d40f4b7f98d09d35aad73bb383c7cf429f59d235ff5a4d6b9"
+      },
+      "state": "preparing",
+      "target_digest": "d80d96d11593662e62a20b8e3f7c7d1ae51816646a14b9ea5c17e7aba796ffab"
+    }
+  }
 }
