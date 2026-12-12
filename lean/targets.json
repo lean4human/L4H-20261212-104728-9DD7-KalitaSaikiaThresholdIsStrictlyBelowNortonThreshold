@@ -24,6 +24,30 @@
           "value": "本题考察在每个因子中加上对应素数平方的倒数，是否总能减少乘积首次超过二所需的连续素数个数。"
         }
       },
+      "review": {
+        "boundary_cases": "At the first prime the unperturbed first product is exactly two, so that block does not cross. The perturbed first product is nine quarters. Index zero and empty blocks are outside the source domain. The printed third-index numerical example is explicitly identified and corrected under the stated reading.",
+        "correspondence": {
+          "conclusion": "At each positive starting index the first perturbed crossing has strictly smaller length than the first unperturbed crossing.",
+          "correspondence": "Lean uses the zero-based increasing enumeration of primes, subtracts one from the source starting index, and includes exactly the candidate number of consecutive indices in both products. The infima of the nonempty sets of positive crossing lengths represent their minima.",
+          "definitions": "The Norton factor is the prime divided by one less than the prime. The perturbed factor adds the reciprocal square of that prime. Each length is the least positive length of a consecutive block whose product strictly exceeds two.",
+          "hypotheses": "The starting index and candidate block length are positive integers. The primes are indexed in increasing order with two first. The products use real arithmetic.",
+          "reviewer": "site-review-_M1Wxhrj6uCh4JZWhtN2pxVCAWff3oAMBLs4hyuTtoE",
+          "scope": "This is the whole of Question Five under the documented variable-length and per-factor reading of Equation Twelve. Question Six asks separately about growth of the difference. Questions Twelve through Fourteen change the perturbation or the property being asked.",
+          "source_statement": "Section Two, Question Five asks if the Norton length is greater than the Kalita–Saikia length for every prime index."
+        },
+        "dependencies": "The source definitions come from Equations Eleven and Twelve, the proof of Theorem Three and the subsequent parameter identification. The fixed Trureturing source defines the matching prime blocks and establishes that both lengths are attained.",
+        "domains": "Lean represents the positive source indices and lengths by natural numbers constrained to be at least one. Prime factor values are embedded into the reals before subtraction, division and exponentiation.",
+        "evidence": {
+          "audit_sha256": "83e205880ec537685e5e717c1c3142feb43d2716e5a5e4c7ab023d89372e75d8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc2355d7cdf1b14e72b25f7e687c4a0620b56f701e12ae08fc5c9f38d6a381f3"
+        },
+        "nonvacuity": "Every fixed-start Norton product eventually exceeds two by the divergent tail of the logarithmic prime product. Each perturbed factor is larger, so the same witness length gives existence of a perturbed crossing. As nonempty sets of natural lengths, both crossing sets attain their infima.",
+        "preparer": "site-publication-d135f4d7721da268e982aaca71ba7e153be3cc9c",
+        "reviewer": "site-review-_M1Wxhrj6uCh4JZWhtN2pxVCAWff3oAMBLs4hyuTtoE",
+        "source_sha256": "b8625ac84454b36d40f4b7f98d09d35aad73bb383c7cf429f59d235ff5a4d6b9",
+        "target_digest": "d80d96d11593662e62a20b8e3f7c7d1ae51816646a14b9ea5c17e7aba796ffab"
+      },
       "source": {
         "authors": [
           "Satvik Beri",
@@ -35,7 +59,7 @@
         "revision": "d135f4d7721da268e982aaca71ba7e153be3cc9c",
         "sha256": "b8625ac84454b36d40f4b7f98d09d35aad73bb383c7cf429f59d235ff5a4d6b9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d80d96d11593662e62a20b8e3f7c7d1ae51816646a14b9ea5c17e7aba796ffab"
     }
   }

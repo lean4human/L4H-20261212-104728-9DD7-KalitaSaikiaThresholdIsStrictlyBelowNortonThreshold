@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The primes $P_r$ are indexed in increasing order with $P_1=2$.",
+      "id": "prime-index",
+      "lean_fragment": "  let prime (i : ℕ) : ℕ := Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{P_r}{P_r-1}>2\\right\\},\n$$",
+      "id": "norton-length",
+      "lean_fragment": "  let a (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), eulerFactor (prime i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The interpretation of Equation Twelve used here takes the candidate length $k$ as variable and adds the reciprocal-square term to each factor, as in the proof of Theorem Three.",
+      "id": "perturbed-factor",
+      "lean_fragment": "  let eulerFactor (q : ℕ) : ℝ := (q : ℝ) / ((q : ℝ) - 1)\n  let ksFactor (q : ℕ) : ℝ := eulerFactor q + 1 / (q : ℝ) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\n  \\left(\\frac{P_r}{P_r-1}+\\frac{1}{P_r^2}\\right)>2\\right\\}.\n$$",
+      "id": "perturbed-length",
+      "lean_fragment": "  let ks (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), ksFactor (prime i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $KS(n)<a(n)$ hold for every positive integer $n$?",
+      "id": "strict-comparison",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n → ks n < a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d135f4d7721da268e982aaca71ba7e153be3cc9c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks whether at every positive starting index the reciprocal square added to each prime factor reduces the number of consecutive primes required for the product to first exceed two. The question uses the factor convention visible in the proof of Theorem Three.",
+      "credit": "Satvik Beri and Joshua Zelinsky posed Question Five in the cited preprint. K. Norton introduced the unperturbed threshold. The linked Trureturing declaration proves the comparison for the stated interpretation.",
+      "motivation": "Norton used the unperturbed product to bound the number of distinct prime divisors of odd perfect numbers. The proof of Theorem Three uses a perturbed factor for near superperfect numbers and motivates asking whether the first crossing always advances.",
+      "statement": "Define the Norton and Kalita–Saikia first-crossing lengths by\n\n$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{P_r}{P_r-1}>2\\right\\},\n$$\n\n$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\n  \\left(\\frac{P_r}{P_r-1}+\\frac{1}{P_r^2}\\right)>2\\right\\}.\n$$\n\nDoes $KS(n)<a(n)$ hold for every positive integer $n$?",
+      "title": "Beri–Zelinsky Question Five on Strict Separation of the Norton and Kalita–Saikia Thresholds"
+    },
+    "zh": {
+      "contribution": "冻结命题询问，对于每个正起始下标，在每个因子内加入该素数平方的倒数，是否会严格减少乘积首次超过二所需的连续素数个数。逐因子解释来自定理三的证明。",
+      "credit": "Satvik Beri 与 Joshua Zelinsky 在所引预印本中提出第五问。K. Norton 引入未扰动的阈值。所引 Trureturing 声明证明了题面所述解释下的严格比较。",
+      "motivation": "Norton 用未扰动乘积估计奇完全数的不同素因子个数。原论文在定理三的证明中为研究近超完全数而使用扰动后的因子，由此提出首次越过阈值是否总会提前的问题。",
+      "statement": "定义 Norton 与 Kalita–Saikia 乘积首次超过二的长度如下。\n\n$$\na(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\\frac{P_r}{P_r-1}>2\\right\\},\n$$\n\n$$\nKS(n)=\\min\\left\\{k\\ge 1:\\prod_{r=n}^{n+k-1}\n  \\left(\\frac{P_r}{P_r-1}+\\frac{1}{P_r^2}\\right)>2\\right\\}.\n$$\n\n对每个正整数 $n$，是否都有 $KS(n)<a(n)$？",
+      "title": "Beri–Zelinsky 问题五中的 Norton 与 Kalita–Saikia 阈值长度严格分离"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-104728-9DD7-KalitaSaikiaThresholdIsStrictlyBelowNortonThreshold",
+  "review_scope": {
+    "boundary_cases": "At the first prime the unperturbed first product is exactly two, so that block does not cross. The perturbed first product is nine quarters. Index zero and empty blocks are outside the source domain. The printed third-index numerical example is explicitly identified and corrected under the stated reading.",
+    "correspondence": {
+      "conclusion": "At each positive starting index the first perturbed crossing has strictly smaller length than the first unperturbed crossing.",
+      "correspondence": "Lean uses the zero-based increasing enumeration of primes, subtracts one from the source starting index, and includes exactly the candidate number of consecutive indices in both products. The infima of the nonempty sets of positive crossing lengths represent their minima.",
+      "definitions": "The Norton factor is the prime divided by one less than the prime. The perturbed factor adds the reciprocal square of that prime. Each length is the least positive length of a consecutive block whose product strictly exceeds two.",
+      "hypotheses": "The starting index and candidate block length are positive integers. The primes are indexed in increasing order with two first. The products use real arithmetic.",
+      "reviewer": "site-review-_M1Wxhrj6uCh4JZWhtN2pxVCAWff3oAMBLs4hyuTtoE",
+      "scope": "This is the whole of Question Five under the documented variable-length and per-factor reading of Equation Twelve. Question Six asks separately about growth of the difference. Questions Twelve through Fourteen change the perturbation or the property being asked.",
+      "source_statement": "Section Two, Question Five asks if the Norton length is greater than the Kalita–Saikia length for every prime index."
+    },
+    "dependencies": "The source definitions come from Equations Eleven and Twelve, the proof of Theorem Three and the subsequent parameter identification. The fixed Trureturing source defines the matching prime blocks and establishes that both lengths are attained.",
+    "domains": "Lean represents the positive source indices and lengths by natural numbers constrained to be at least one. Prime factor values are embedded into the reals before subtraction, division and exponentiation.",
+    "nonvacuity": "Every fixed-start Norton product eventually exceeds two by the divergent tail of the logarithmic prime product. Each perturbed factor is larger, so the same witness length gives existence of a perturbed crossing. As nonempty sets of natural lengths, both crossing sets attain their infima.",
+    "preparer": "site-publication-d135f4d7721da268e982aaca71ba7e153be3cc9c",
+    "reviewer": "site-review-_M1Wxhrj6uCh4JZWhtN2pxVCAWff3oAMBLs4hyuTtoE",
+    "source_sha256": "b8625ac84454b36d40f4b7f98d09d35aad73bb383c7cf429f59d235ff5a4d6b9",
+    "target_digest": "d80d96d11593662e62a20b8e3f7c7d1ae51816646a14b9ea5c17e7aba796ffab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Satvik Beri",
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Two, Question Five. See Equations Eleven and Twelve and the proof of Theorem Three for the product factors.",
+    "path": "README.md",
+    "prior_credit": "K. Norton introduced the unperturbed threshold. Satvik Beri and Joshua Zelinsky posed the strict comparison. The cited Trureturing theorem proves the comparison under the per-prime interpretation.",
+    "revision": "d135f4d7721da268e982aaca71ba7e153be3cc9c",
+    "sha256": "b8625ac84454b36d40f4b7f98d09d35aad73bb383c7cf429f59d235ff5a4d6b9"
+  },
+  "source_digest": "b8625ac84454b36d40f4b7f98d09d35aad73bb383c7cf429f59d235ff5a4d6b9",
+  "sources": {
+    "README.md": {
+      "sha256": "b8625ac84454b36d40f4b7f98d09d35aad73bb383c7cf429f59d235ff5a4d6b9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let prime (i : ℕ) : ℕ := Nat.nth Nat.Prime i\n  let eulerFactor (q : ℕ) : ℝ := (q : ℝ) / ((q : ℝ) - 1)\n  let ksFactor (q : ℕ) : ℝ := eulerFactor q + 1 / (q : ℝ) ^ 2\n  let a (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), eulerFactor (prime i)}\n  let ks (n : ℕ) : ℕ :=\n    sInf {k : ℕ | 1 ≤ k ∧\n      (2 : ℝ) < ∏ i ∈ Finset.Ico (n - 1) (n - 1 + k), ksFactor (prime i)}\n  ∀ n : ℕ, 1 ≤ n → ks n < a n\n",
+    "state": "preparing",
+    "target_digest": "d80d96d11593662e62a20b8e3f7c7d1ae51816646a14b9ea5c17e7aba796ffab"
+  },
+  "target_id": "proposition"
+}
